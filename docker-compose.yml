@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  news-denoiser:
+    build: .
+    container_name: news_denoiser
+    restart: unless-stopped
+
+    # Load environment variables from .env file
+    env_file:
+      - .env
+
+    # Mount volume for database persistence
+    volumes:
+      - ./data:/app/data
+      - ./news_denoiser.db:/app/news_denoiser.db
+
+    # Optional: Override database path to use volume
+    environment:
+      - DATABASE_URL=sqlite:///app/data/news_denoiser.db
+
+    # Resource limits (optional)
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 256M
